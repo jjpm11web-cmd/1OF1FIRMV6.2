@@ -375,7 +375,7 @@ export default function BuyTicketsDetail({ onNavigate }: BuyTicketsDetailProps) 
                 ) : (
                   <button
                     onClick={() => setIsTicketModalOpen(true)}
-                    className="w-full border border-amber-500 text-amber-500 py-2 sm:py-2.5 md:py-3 text-[9px] sm:text-xs md:text-sm tracking-[0.1em] sm:tracking-[0.15em] hover:bg-amber-500 hover:text-black transition-all"
+                    className="w-full border border-amber-500 bg-amber-500 text-black py-2 sm:py-2.5 md:py-3 text-[9px] sm:text-xs md:text-sm tracking-[0.1em] sm:tracking-[0.15em] hover:bg-amber-400 hover:border-amber-400 transition-all"
                   >
                     COMPRAR
                   </button>
