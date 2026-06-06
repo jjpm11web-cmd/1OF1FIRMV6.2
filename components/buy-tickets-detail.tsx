@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { X, Clock, MapPin, Calendar, Users, ExternalLink, ArrowLeft, Play, ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from "lucide-react"
+import { X, Clock, MapPin, Calendar, Users, Ticket, ExternalLink, ArrowLeft, Play, ChevronDown, ChevronUp, ChevronLeft, ChevronRight } from "lucide-react"
 import HamburgerMenu from "./hamburger-menu"
 import TicketSelectorModal from "./ticket-selector-modal"
 import { useWeekendEvents } from "@/lib/events-store"
@@ -353,7 +353,37 @@ export default function BuyTicketsDetail({ onNavigate }: BuyTicketsDetailProps) 
         </div>
 
         {/* VIP Table Section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-4 sm:mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mt-4 sm:mt-6">
+          {/* Individual Ticket Card */}
+          <div className="bg-zinc-900/60 border border-white/10 rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-6">
+            <div className="flex items-start gap-2 sm:gap-3 md:gap-4">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg border border-amber-500/30 flex items-center justify-center">
+                <Ticket className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-amber-500/70" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-[9px] sm:text-[10px] md:text-lg font-bold tracking-wider mb-0.5 sm:mb-1">ENTRADA INDIVIDUAL</h3>
+                <p className="text-white/50 text-[7px] sm:text-[8px] md:text-sm tracking-wider mb-1.5 sm:mb-2 md:mb-3">ACCESO GENERAL AL EVENTO</p>
+                <div className="mb-1.5 sm:mb-2 md:mb-3">
+                  <span className="text-base sm:text-lg md:text-3xl font-light text-white">$40.000</span>
+                  <span className="text-white/50 text-[10px] sm:text-xs md:text-sm ml-1 sm:ml-2">COP</span>
+                </div>
+                <p className="text-white/40 text-[8px] sm:text-[10px] md:text-xs tracking-wider mb-2 sm:mb-3 md:mb-4">ENTRADA POR PERSONA</p>
+                {isSoldOut ? (
+                  <div className="w-full py-2 sm:py-2.5 md:py-3 text-[9px] sm:text-xs md:text-sm tracking-[0.1em] sm:tracking-[0.15em] text-center border border-red-600/50 bg-red-600/10 text-red-500 cursor-not-allowed">
+                    SOLD OUT
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setIsTicketModalOpen(true)}
+                    className="w-full border border-amber-500 text-amber-500 py-2 sm:py-2.5 md:py-3 text-[9px] sm:text-xs md:text-sm tracking-[0.1em] sm:tracking-[0.15em] hover:bg-amber-500 hover:text-black transition-all"
+                  >
+                    COMPRAR
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
           {/* VIP Table Card */}
           <div className="bg-zinc-900/60 border border-white/10 rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-6">
             <div className="flex items-start gap-2 sm:gap-3 md:gap-4">
