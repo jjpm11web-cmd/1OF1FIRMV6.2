@@ -37,8 +37,9 @@ export default function BuyTicketsDetail({ onNavigate }: BuyTicketsDetailProps) 
   const [isTicketModalOpen, setIsTicketModalOpen] = useState(false)
 
   // Read SOLD OUT state controlled from the admin panel (WEEKEND EVENTS section)
+  // Each weekend event is independent: this page only reflects its own event ("weekend-1").
   const { events: weekendEventsData } = useWeekendEvents()
-  const isSoldOut = weekendEventsData.some((e) => e.soldOut)
+  const isSoldOut = weekendEventsData.find((e) => e.id === "weekend-1")?.soldOut ?? false
 
   const galleryMedia = [
     { type: "image", src: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&q=80", alt: "Weekend event 1" },
