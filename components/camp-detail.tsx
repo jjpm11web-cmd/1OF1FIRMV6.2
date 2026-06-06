@@ -17,6 +17,9 @@ export default function CampDetail({ onNavigate }: CampDetailProps) {
   // Use centralized store for camps
   const { camps, isLoaded } = useCamps()
 
+  // SOLD OUT state controlled from the admin panel (CAMP section)
+  const allCampsSoldOut = camps.length > 0 && camps.every((camp) => camp.soldOut)
+
   const galleryImages = [
     "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=400&q=80",
     "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&q=80",
@@ -126,10 +129,16 @@ export default function CampDetail({ onNavigate }: CampDetailProps) {
         {/* Apply CTA */}
         <div className="mt-12 md:mt-16">
           <p className="text-white/60 text-[10px] md:text-xs tracking-[0.3em] mb-3 md:mb-4">LIMITED SPOTS.</p>
-          <button className="w-full border border-amber-500 text-amber-500 py-3 md:py-4 flex items-center justify-center gap-3 md:gap-4 hover:bg-amber-500 hover:text-black transition-all duration-300 group">
-            <span className="text-xs md:text-sm tracking-[0.3em]">APPLY NOW</span>
-            <ArrowRight className="w-4 md:w-5 h-4 md:h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
+          {allCampsSoldOut ? (
+            <div className="w-full border border-red-600 bg-red-600/10 text-red-500 py-3 md:py-4 flex items-center justify-center gap-3 md:gap-4 cursor-not-allowed">
+              <span className="text-xs md:text-sm tracking-[0.3em] font-bold">SOLD OUT</span>
+            </div>
+          ) : (
+            <button className="w-full border border-amber-500 text-amber-500 py-3 md:py-4 flex items-center justify-center gap-3 md:gap-4 hover:bg-amber-500 hover:text-black transition-all duration-300 group">
+              <span className="text-xs md:text-sm tracking-[0.3em]">APPLY NOW</span>
+              <ArrowRight className="w-4 md:w-5 h-4 md:h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          )}
         </div>
       </section>
 
